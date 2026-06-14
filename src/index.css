@@ -1,13 +1,112 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+/* ─── TERMINAL CLI DESIGN SYSTEM ─────────────────────────────────── */
+
+/* 1. Tokens */
+:root {
+  --term-font: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --term-bg: #0a0a0a;
+  --term-green: #33ff00;
+  --term-amber: #ffb000;
+  --term-muted: #1f521f;
+  --term-border: #1f521f;
+  --term-error: #ff3333;
+  --term-glow: 0 0 5px rgba(51, 255, 0, 0.5);
+  --term-glow-strong: 0 0 8px rgba(51, 255, 0, 0.8), 0 0 20px rgba(51, 255, 0, 0.3);
+  --term-amber-glow: 0 0 5px rgba(255, 176, 0, 0.5);
+  --term-error-glow: 0 0 5px rgba(255, 51, 51, 0.5);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* 2. Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* 3. Global */
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--term-bg);
+  color: var(--term-green);
+  font-family: var(--term-font);
+  font-size: 14px;
+  line-height: 1.6;
+  text-shadow: var(--term-glow);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  overflow-x: hidden;
+}
+
+/* 4. CRT Scanline overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.04) 2px,
+    rgba(0, 0, 0, 0.04) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* 5. Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--term-font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-shadow: var(--term-glow-strong);
+}
+
+a {
+  color: var(--term-green);
+  text-underline-offset: 3px;
+}
+
+/* 6. Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--term-bg);
+  border-left: 1px solid var(--term-border);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--term-muted);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--term-green);
+}
+
+/* 7. Keyframes */
+@keyframes term-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes term-fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes term-glitch {
+  0%   { text-shadow: var(--term-glow); transform: none; }
+  15%  { text-shadow: 2px 0 var(--term-error), -2px 0 #0ff; transform: translateX(2px); }
+  30%  { text-shadow: -2px 0 var(--term-error), 2px 0 #0ff; transform: translateX(-2px); }
+  45%  { text-shadow: var(--term-glow); transform: none; }
+  100% { text-shadow: var(--term-glow); transform: none; }
+}
+
+@keyframes term-scan {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(100%); }
 }

@@ -1,0 +1,705 @@
+/* ─── MINIMALIST MODERN SAAS DESIGN SYSTEM ───────────────────────── */
+
+/* SaaS Design Tokens (available globally, used only in SaaS components) */
+:root {
+  --saas-bg: #FAFAFA;
+  --saas-fg: #0F172A;
+  --saas-muted: #F1F5F9;
+  --saas-muted-fg: #64748B;
+  --saas-accent: #0052FF;
+  --saas-accent-2: #4D7CFF;
+  --saas-card: #FFFFFF;
+  --saas-border: #E2E8F0;
+  --saas-error: #EF4444;
+  --saas-display-font: 'Calistoga', Georgia, serif;
+  --saas-body-font: 'Inter', system-ui, sans-serif;
+  --saas-mono-font: 'JetBrains Mono', monospace;
+  --saas-gradient: linear-gradient(135deg, #0052FF, #4D7CFF);
+  --saas-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --saas-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --saas-shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.10);
+  --saas-shadow-accent: 0 4px 14px rgba(0, 82, 255, 0.25);
+  --saas-shadow-accent-lg: 0 8px 30px rgba(0, 82, 255, 0.35);
+}
+
+/* ── Global body overrides when SaaS theme is active ─────────────── */
+
+body[data-theme="saas"] {
+  background-color: var(--saas-bg);
+  color: var(--saas-fg);
+  font-family: var(--saas-body-font);
+  font-size: 16px;
+  line-height: 1.625;
+  text-shadow: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Kill CRT scanlines in SaaS mode */
+body[data-theme="saas"]::after {
+  display: none;
+}
+
+/* Reset terminal heading overrides */
+body[data-theme="saas"] h1,
+body[data-theme="saas"] h2,
+body[data-theme="saas"] h3,
+body[data-theme="saas"] h4 {
+  font-family: var(--saas-display-font);
+  text-transform: none;
+  text-shadow: none;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  color: var(--saas-fg);
+}
+
+/* Scrollbar in SaaS */
+body[data-theme="saas"] ::-webkit-scrollbar-track {
+  background: var(--saas-muted);
+  border-left: none;
+}
+body[data-theme="saas"] ::-webkit-scrollbar-thumb {
+  background: var(--saas-border);
+}
+body[data-theme="saas"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--saas-muted-fg);
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────── */
+
+@keyframes saas-fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes saas-pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.35); opacity: 0.65; }
+}
+
+/* ── Section badge ────────────────────────────────────────────────── */
+
+.saas-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 82, 255, 0.22);
+  background: rgba(0, 82, 255, 0.05);
+  padding: 6px 16px;
+  font-family: var(--saas-mono-font);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--saas-accent);
+  text-shadow: none;
+}
+
+.saas-badge--sm {
+  padding: 4px 12px;
+  font-size: 10px;
+}
+
+.saas-badge-dot {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--saas-accent);
+  flex-shrink: 0;
+}
+
+.saas-badge-dot--pulse {
+  animation: saas-pulse-dot 2s ease-in-out infinite;
+}
+
+/* ── Typography ───────────────────────────────────────────────────── */
+
+.saas-display {
+  font-family: var(--saas-display-font) !important;
+  font-size: 2.75rem;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--saas-fg);
+  text-shadow: none;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.saas-display--md {
+  font-size: 2.1rem;
+}
+
+.saas-gradient-word {
+  background: var(--saas-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.saas-subtext {
+  color: var(--saas-muted-fg);
+  font-size: 15px;
+  line-height: 1.7;
+  text-shadow: none;
+  font-family: var(--saas-body-font);
+}
+
+.saas-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--saas-fg);
+  font-family: var(--saas-body-font);
+  text-shadow: none;
+  margin-bottom: 7px;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* ── Input ────────────────────────────────────────────────────────── */
+
+.saas-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--saas-border);
+  border-radius: 10px;
+  background: var(--saas-card);
+  color: var(--saas-fg);
+  font-family: var(--saas-body-font);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  text-shadow: none;
+  caret-color: var(--saas-accent);
+}
+
+.saas-input::placeholder {
+  color: rgba(100, 116, 139, 0.55);
+  text-shadow: none;
+}
+
+.saas-input:focus {
+  border-color: var(--saas-accent);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.1);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────── */
+
+.saas-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 26px;
+  background: var(--saas-gradient);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-family: var(--saas-body-font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--saas-shadow-sm);
+  transition: all 0.2s ease;
+  text-shadow: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.saas-btn-primary:hover:not(:disabled) {
+  box-shadow: var(--saas-shadow-accent-lg);
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+
+.saas-btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.saas-btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.saas-btn-primary--full {
+  width: 100%;
+}
+
+.saas-btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.saas-btn-primary:hover:not(:disabled) .saas-btn-arrow {
+  transform: translateX(4px);
+}
+
+.saas-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 16px;
+  background: transparent;
+  color: var(--saas-muted-fg);
+  border: 1px solid var(--saas-border);
+  border-radius: 8px;
+  font-family: var(--saas-body-font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-shadow: none;
+}
+
+.saas-btn-ghost:hover {
+  color: var(--saas-fg);
+  border-color: rgba(0, 82, 255, 0.28);
+  background: var(--saas-muted);
+}
+
+.saas-link-btn {
+  background: none;
+  border: none;
+  color: var(--saas-accent);
+  font-family: var(--saas-body-font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-shadow: none;
+  transition: opacity 0.15s;
+}
+
+.saas-link-btn:hover {
+  opacity: 0.7;
+}
+
+/* ── Notice / error ───────────────────────────────────────────────── */
+
+.saas-error-box {
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.22);
+  color: #DC2626;
+  font-family: var(--saas-body-font);
+  font-size: 13px;
+  text-shadow: none;
+  line-height: 1.5;
+}
+
+/* ── Divider ──────────────────────────────────────────────────────── */
+
+.saas-divider {
+  height: 1px;
+  background: var(--saas-border);
+  margin: 24px 0;
+}
+
+.saas-switch-text {
+  text-align: center;
+  color: var(--saas-muted-fg);
+  font-family: var(--saas-body-font);
+  font-size: 14px;
+  text-shadow: none;
+}
+
+/* ── Login layout ─────────────────────────────────────────────────── */
+
+.saas-login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 0%, rgba(0, 82, 255, 0.07) 0%, transparent 100%),
+    radial-gradient(ellipse 50% 40% at 20% 100%, rgba(77, 124, 255, 0.05) 0%, transparent 100%),
+    var(--saas-bg);
+}
+
+.saas-login-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--saas-card);
+  border: 1px solid var(--saas-border);
+  border-radius: 20px;
+  padding: 44px 40px;
+  box-shadow: var(--saas-shadow-lg);
+  animation: saas-fadeInUp 0.35s ease-out;
+}
+
+/* ── Dashboard layout ─────────────────────────────────────────────── */
+
+.saas-dashboard-wrapper {
+  min-height: 100vh;
+  background: var(--saas-bg);
+}
+
+.saas-topbar {
+  background: var(--saas-card);
+  border-bottom: 1px solid var(--saas-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: var(--saas-shadow-sm);
+}
+
+.saas-topbar-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.saas-main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 44px 24px 80px;
+  animation: saas-fadeInUp 0.35s ease-out;
+}
+
+.saas-page-title {
+  margin-bottom: 8px;
+}
+
+.saas-user-line {
+  color: var(--saas-muted-fg);
+  font-size: 13px;
+  font-family: var(--saas-body-font);
+  text-shadow: none;
+  margin-bottom: 36px;
+}
+
+/* ── Add task form ────────────────────────────────────────────────── */
+
+.saas-add-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+  background: var(--saas-card);
+  border: 1px solid var(--saas-border);
+  border-radius: 14px;
+  padding: 10px 10px 10px 16px;
+  box-shadow: var(--saas-shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.saas-add-form:focus-within {
+  border-color: rgba(0, 82, 255, 0.3);
+  box-shadow: 0 0 0 3px rgba(0, 82, 255, 0.06);
+}
+
+.saas-add-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--saas-fg);
+  font-family: var(--saas-body-font);
+  font-size: 15px;
+  outline: none;
+  text-shadow: none;
+  caret-color: var(--saas-accent);
+}
+
+.saas-add-input::placeholder {
+  color: rgba(100, 116, 139, 0.55);
+}
+
+/* ── Progress ─────────────────────────────────────────────────────── */
+
+.saas-progress-block {
+  margin-bottom: 28px;
+}
+
+.saas-progress-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.saas-progress-label {
+  font-size: 13px;
+  color: var(--saas-muted-fg);
+  font-family: var(--saas-body-font);
+  text-shadow: none;
+}
+
+.saas-progress-pct {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--saas-accent);
+  font-family: var(--saas-body-font);
+  text-shadow: none;
+}
+
+.saas-progress-track {
+  height: 6px;
+  background: var(--saas-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.saas-progress-fill {
+  height: 100%;
+  background: var(--saas-gradient);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  min-width: 6px;
+}
+
+/* ── Task items ───────────────────────────────────────────────────── */
+
+.saas-task-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.saas-task-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--saas-card);
+  border: 1px solid var(--saas-border);
+  border-radius: 12px;
+  box-shadow: var(--saas-shadow-sm);
+  transition: box-shadow 0.2s, border-color 0.2s, transform 0.2s, opacity 0.2s;
+  animation: saas-fadeInUp 0.2s ease-out;
+}
+
+.saas-task-row:hover {
+  box-shadow: var(--saas-shadow-md);
+  border-color: rgba(0, 82, 255, 0.14);
+  transform: translateY(-1px);
+}
+
+.saas-task-row--done {
+  opacity: 0.6;
+}
+
+.saas-task-row--done:hover {
+  transform: none;
+}
+
+.saas-check-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--saas-border);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  padding: 0;
+  text-shadow: none;
+}
+
+.saas-check-btn:hover {
+  border-color: var(--saas-accent);
+  background: rgba(0, 82, 255, 0.07);
+}
+
+.saas-task-row--done .saas-check-btn {
+  background: var(--saas-gradient);
+  border-color: transparent;
+}
+
+.saas-check-mark {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none;
+}
+
+.saas-task-label {
+  flex: 1;
+  font-family: var(--saas-body-font);
+  font-size: 14px;
+  color: var(--saas-fg);
+  text-shadow: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.saas-task-label--done {
+  text-decoration: line-through;
+  color: var(--saas-muted-fg);
+}
+
+.saas-del-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--saas-muted-fg);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: all 0.15s;
+  text-shadow: none;
+  padding: 0;
+}
+
+.saas-task-row:hover .saas-del-btn {
+  opacity: 1;
+}
+
+.saas-del-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+/* ── Empty state ──────────────────────────────────────────────────── */
+
+.saas-empty {
+  padding: 64px 24px;
+  text-align: center;
+  background: var(--saas-card);
+  border: 1px dashed var(--saas-border);
+  border-radius: 16px;
+}
+
+.saas-empty p {
+  color: var(--saas-muted-fg);
+  font-family: var(--saas-body-font);
+  font-size: 15px;
+  text-shadow: none;
+}
+
+/* ── App-level banners ────────────────────────────────────────────── */
+
+.saas-sys-banner {
+  padding: 10px 20px;
+  background: rgba(0, 82, 255, 0.06);
+  border-bottom: 1px solid rgba(0, 82, 255, 0.15);
+  color: var(--saas-accent);
+  font-family: var(--saas-body-font);
+  font-size: 13px;
+  text-align: center;
+  text-shadow: none;
+}
+
+.saas-notif-banner {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 1000;
+  max-width: 340px;
+  padding: 12px 18px;
+  background: var(--saas-card);
+  border: 1px solid var(--saas-border);
+  border-left: 3px solid var(--saas-accent);
+  border-radius: 10px;
+  color: var(--saas-fg);
+  font-family: var(--saas-body-font);
+  font-size: 13px;
+  text-shadow: none;
+  box-shadow: var(--saas-shadow-lg);
+  animation: saas-fadeInUp 0.25s ease-out;
+}
+
+/* ── Theme toggle ─────────────────────────────────────────────────── */
+
+.theme-toggle {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 200;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+/* Terminal mode toggle (switches to SaaS) */
+.theme-toggle--terminal {
+  background: transparent;
+  border: 1px solid var(--term-muted) !important;
+  color: var(--term-muted);
+  font-family: var(--term-font);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 6px 12px;
+  text-shadow: none;
+  border-radius: 0;
+}
+
+.theme-toggle--terminal:hover {
+  border-color: var(--term-amber) !important;
+  color: var(--term-amber);
+  text-shadow: var(--term-amber-glow);
+}
+
+/* SaaS mode toggle (switches to Terminal) */
+.theme-toggle--saas {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--saas-fg);
+  color: #fff;
+  border-radius: 999px !important;
+  font-family: var(--saas-body-font);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 9px 18px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+  text-shadow: none;
+}
+
+.theme-toggle--saas:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .saas-login-card {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .saas-display {
+    font-size: 2.25rem;
+  }
+
+  .saas-add-form {
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .saas-btn-primary--full {
+    width: 100%;
+  }
+
+  .saas-topbar-inner {
+    padding: 10px 16px;
+  }
+
+  .saas-main {
+    padding: 28px 16px 80px;
+  }
+}
